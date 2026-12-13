@@ -332,7 +332,8 @@ table.reg tr.in{opacity:1;transform:none}
 .wcol::before{content:"";position:absolute;left:50%;top:-14px;width:3px;height:14px;background:var(--pink)}
 .wph{background:linear-gradient(90deg,var(--violet),#3a1a7a);border:2px solid #b48cff;padding:6px 10px;margin-bottom:8px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
 .wph b{display:block;color:#fff;font-size:16px}
-.wph span{font-size:13px;color:#e2d4ff}
+.wph span{display:block;font-size:13px;color:#e2d4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wph .wd{color:var(--cyan);font-weight:700}
 .wp{border:2px solid var(--cyan);background:rgba(34,228,255,.07);padding:4px 8px;margin-bottom:5px;font-size:15.5px;line-height:1.2}
 .wp em{font-style:normal;font-weight:700;color:var(--cyan);margin-right:3px}
 .wps:not(.hide) .wp{animation:pop .35s both}
@@ -836,7 +837,7 @@ const MISSIONS = [
   html:`<div class="wbs">
     <div class="wroot">${ico('clip',26)}<span><b>Projekt</b> Helpdesk IT dla dziekanatu</span></div>
     <div class="wcols">
-      ${PHASES.map((f,i)=>`<div class="wcol"><div class="wph"><b>Faza ${i+1} · Sprint ${i+1}</b><span>${f[0]} · ${f[1]}</span></div>
+      ${PHASES.map((f,i)=>`<div class="wcol"><div class="wph"><b>Faza ${i+1} · Sprint ${i+1}</b><span>${f[0]}</span><span class="wd">${f[1]}</span></div>
         <div class="wps" data-s="1">${f[2].map((x,k)=>`<div class="wp" style="animation-delay:${(i*5+k)*70}ms"><em>${i+1}.${k+1}</em> ${x}</div>`).join('')}</div></div>`).join('')}
     </div>
     <div class="wmgmt" data-s="2"><em>6</em> <b>Zarządzanie projektem (przez cały czas):</b> planowanie sprintów, spotkania i retrospektywy, kontakt z dziekanatem i sponsorem, raporty dla sponsora</div>
