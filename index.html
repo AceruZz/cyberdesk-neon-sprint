@@ -675,7 +675,7 @@ const SH = [
  {n:5,name:'Dział IT uczelni',typ:'wewn.',rola:'Komitet sterujący, przejęcie utrzymania',kontakt:'it@uczelnia.example',ocz:'Bezpieczne logowanie, dokumentacja, kto utrzymuje po projekcie',W:4,Wp:4,Z:4,st:'a',ic:'server',dx:-10,dy:-14,who:'przedstawiciel w komitecie (do wskazania)'},
  {n:6,name:'Administrator konta Microsoft / Entra ID',typ:'wewn.',rola:'Zgoda na rejestrację aplikacji i logowanie',kontakt:'it@uczelnia.example',ocz:'Zgodność z polityką bezpieczeństwa uczelni, brak dodatkowej pracy',W:5,Wp:4,Z:2,st:'u',ic:'key',dx:0,dy:0,who:'do wskazania'},
  {n:7,name:'Technicy działu IT',typ:'wewn.',rola:'Użytkownicy panelu zespołu IT',kontakt:'it@uczelnia.example',ocz:'Czytelna lista zgłoszeń, priorytety, mniej telefonów i maili',W:2,Wp:3,Z:5,st:'i',ic:'wrench',dx:0,dy:-24,who:'obsługa zgłoszeń'},
- {n:8,name:'Pracownicy dziekanatu',typ:'wewn.',rola:'Użytkownicy aplikacji, grupa pilotażowa',kontakt:'dziekanat@wydzial.example',ocz:'Proste zgłaszanie, informacja o statusie, krótki czas reakcji',W:2,Wp:3,Z:5,st:'i',ic:'phone',dx:0,dy:24,who:'zgłaszający'},
+ {n:8,name:'Pracownicy dziekanatu',typ:'wewn.',rola:'Użytkownicy aplikacji, grupa pilotażowa',kontakt:'dziekanat@wydzial.example',ocz:'Proste zgłaszanie, informacja o statusie, krótki czas reakcji',W:2,Wp:3,Z:5,st:'i',ic:'mobile',dx:0,dy:24,who:'zgłaszający'},
  {n:9,name:'Wykładowcy wydziału',typ:'wewn.',rola:'Użytkownicy aplikacji, grupa pilotażowa',kontakt:'lista mailingowa wykładowców (adres do uzupełnienia)',ocz:'Szybka naprawa sprzętu w salach, kont i oprogramowania',W:2,Wp:3,Z:4,st:'i',ic:'board',dx:0,dy:24,who:''},
  {n:10,name:'Dostawcy platform',typ:'zewn.',rola:'Hosting, baza, logowanie (darmowe plany)',kontakt:'portale pomocy dostawców',ocz:'Zgodność z regulaminem i limitami planów',W:2,Wp:2,Z:1,st:'m',ic:'cloud',dx:0,dy:24,who:'Vercel, Supabase, Microsoft'}
 ];
@@ -1049,19 +1049,19 @@ $('#stage').addEventListener('click', e => { if (!e.target.closest('#sh-card,.bl
 
 /* ================= EFFECTS ================= */
 const mfx = $('#mfx').getContext('2d'), mapfx = $('#mapfx').getContext('2d'), fx = $('#fx').getContext('2d');
-const chaosImgs = {}; ['mail','phone'].forEach(n=>{ const im=new Image(); im.src=iconURL(n,3); chaosImgs[n]=im; });
+const chaosImgs = {}; ['mail','mobile'].forEach(n=>{ const im=new Image(); im.src=iconURL(n,3); chaosImgs[n]=im; });
 function drawChaos(now){
   mfx.clearRect(0,0,1280,720);
   if (!mfxState || mfxState.kind!=='chaos') return;
   const st = mfxState;
   if (st.step===0 && now - st.last > 420){ st.last = now;
-    st.items.push({x:680+Math.random()*480, y:660, vy:-(.6+Math.random()*.9), vx:(Math.random()-.5)*.6, kind:Math.random()<.65?'mail':'phone', life:0, rot:(Math.random()-.5)*.6}); }
+    st.items.push({x:680+Math.random()*480, y:660, vy:-(.6+Math.random()*.9), vx:(Math.random()-.5)*.6, kind:Math.random()<.65?'mail':'mobile', life:0, rot:(Math.random()-.5)*.6}); }
   st.items.forEach(it=>{ it.x+=it.vx*2; it.y+=it.vy*2; it.life++; });
   st.items = st.items.filter(it=>{
     if (it.y < 190 + Math.random()*30){ st.lost++; const el=document.getElementById('lost'); if (el) el.textContent=st.lost; return false; }
     return true; });
   st.items.forEach(it=>{ mfx.save(); mfx.globalAlpha = clamp((it.y-190)/160,0,.9); mfx.translate(it.x,it.y); mfx.rotate(it.rot);
-    mfx.imageSmoothingEnabled=false; mfx.drawImage(chaosImgs[it.kind], -18, -18, 36, 36);
+    mfx.imageSmoothingEnabled=false; const z = it.kind==='mobile' ? 50 : 36; mfx.drawImage(chaosImgs[it.kind], -z/2, -z/2, z, z);
     mfx.fillStyle='#ff4d5e'; mfx.font='14px "Press Start 2P"'; mfx.fillText('?', 16, -10); mfx.restore(); });
 }
 let fireworks = [];
